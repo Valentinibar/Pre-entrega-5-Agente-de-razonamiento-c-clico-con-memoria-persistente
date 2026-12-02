@@ -1,0 +1,9 @@
+langgraph>=1.2
+langgraph-checkpoint-sqlite>=3.1
+aiosqlite>=0.21
+langchain-core>=1.8
+langchain-anthropic>=1.7
+pydantic>=2.0
+python-dotenv>=1.0
+pytest>=8.0
+pytest-asyncio>=1.0

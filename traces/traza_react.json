@@ -1,0 +1,399 @@
+{
+  "generado": "2026-12-02T02:30:01",
+  "modelo": "claude-haiku-5-5",
+  "recursion_limit": 12,
+  "checkpointer": "AsyncSqliteSaver (checkpoints.sqlite)",
+  "turnos": [
+    {
+      "thread_id": "demo-cliente-102",
+      "pregunta": "¿Cuántos pedidos tuvo el cliente 102 y cuál fue el total?",
+      "eventos": [
+        {
+          "paso": 1,
+          "tipo": "usuario",
+          "nodo": "user",
+          "contenido": "¿Cuántos pedidos tuvo el cliente 102 y cuál fue el total?",
+          "timestamp": "2026-12-02T02:29:45"
+        },
+        {
+          "paso": 2,
+          "tipo": "accion",
+          "nodo": "agent",
+          "contenido": {
+            "herramienta": "buscar_pedidos",
+            "args": {
+              "cliente_id": 102
+            },
+            "id": "toolu_01L6nMQ4bbEra6gJ8HUyg6qm"
+          },
+          "timestamp": "2026-12-02T02:29:47"
+        },
+        {
+          "paso": 3,
+          "tipo": "observacion",
+          "nodo": "tools",
+          "contenido": {
+            "herramienta": "buscar_pedidos",
+            "resultado": {
+              "cliente_id": 102,
+              "pedidos": 3,
+              "total": 14500,
+              "lista": [
+                {
+                  "pedido_id": "P-5001",
+                  "fecha": "2026-09-03",
+                  "estado": "entregado",
+                  "total": 4500
+                },
+                {
+                  "pedido_id": "P-5002",
+                  "fecha": "2026-10-15",
+                  "estado": "entregado",
+                  "total": 3000
+                },
+                {
+                  "pedido_id": "P-5003",
+                  "fecha": "2026-11-20",
+                  "estado": "en camino",
+                  "total": 7000
+                }
+              ]
+            },
+            "status": "success"
+          },
+          "timestamp": "2026-12-02T02:29:47"
+        },
+        {
+          "paso": 4,
+          "tipo": "respuesta",
+          "nodo": "agent",
+          "contenido": "El cliente 102 tuvo 3 pedidos, por un total de $14.500.",
+          "timestamp": "2026-12-02T02:29:48"
+        }
+      ],
+      "respuesta": "El cliente 102 tuvo 3 pedidos, por un total de $14.500.",
+      "llamadas_a_herramientas": 1,
+      "nota": ""
+    },
+    {
+      "thread_id": "demo-multipaso-carla",
+      "pregunta": "¿Qué productos compró Carla Fernández en su pedido más caro y cuánto pagó?",
+      "eventos": [
+        {
+          "paso": 1,
+          "tipo": "usuario",
+          "nodo": "user",
+          "contenido": "¿Qué productos compró Carla Fernández en su pedido más caro y cuánto pagó?",
+          "timestamp": "2026-12-02T02:29:48"
+        },
+        {
+          "paso": 2,
+          "tipo": "accion",
+          "nodo": "agent",
+          "contenido": {
+            "herramienta": "buscar_cliente",
+            "args": {
+              "nombre": "Carla Fernández"
+            },
+            "id": "toolu_01PpMWTn8nKwg5bZEQrKWCJ7"
+          },
+          "timestamp": "2026-12-02T02:29:50"
+        },
+        {
+          "paso": 3,
+          "tipo": "observacion",
+          "nodo": "tools",
+          "contenido": {
+            "herramienta": "buscar_cliente",
+            "resultado": {
+              "coincidencias": [
+                {
+                  "cliente_id": 103,
+                  "nombre": "Carla Fernández",
+                  "email": "carla@example.com",
+                  "ciudad": "Mendoza"
+                }
+              ]
+            },
+            "status": "success"
+          },
+          "timestamp": "2026-12-02T02:29:50"
+        },
+        {
+          "paso": 4,
+          "tipo": "accion",
+          "nodo": "agent",
+          "contenido": {
+            "herramienta": "buscar_pedidos",
+            "args": {
+              "cliente_id": 103
+            },
+            "id": "toolu_01MffqT9TWKi1h43fU9wFNci"
+          },
+          "timestamp": "2026-12-02T02:29:52"
+        },
+        {
+          "paso": 5,
+          "tipo": "error",
+          "nodo": "tools",
+          "contenido": {
+            "herramienta": "buscar_pedidos",
+            "resultado": "ERROR de la herramienta: Error transitorio: timeout al consultar la base de pedidos. Reintentá la consulta.",
+            "status": "error"
+          },
+          "timestamp": "2026-12-02T02:29:52"
+        },
+        {
+          "paso": 6,
+          "tipo": "accion",
+          "nodo": "agent",
+          "contenido": {
+            "herramienta": "buscar_pedidos",
+            "args": {
+              "cliente_id": 103
+            },
+            "id": "toolu_01T7BouiWMehyp9qjTeijwFM"
+          },
+          "timestamp": "2026-12-02T02:29:53"
+        },
+        {
+          "paso": 7,
+          "tipo": "observacion",
+          "nodo": "tools",
+          "contenido": {
+            "herramienta": "buscar_pedidos",
+            "resultado": {
+              "cliente_id": 103,
+              "pedidos": 2,
+              "total": 690000,
+              "lista": [
+                {
+                  "pedido_id": "P-5005",
+                  "fecha": "2026-08-11",
+                  "estado": "entregado",
+                  "total": 22000
+                },
+                {
+                  "pedido_id": "P-5006",
+                  "fecha": "2026-10-28",
+                  "estado": "entregado",
+                  "total": 668000
+                }
+              ]
+            },
+            "status": "success"
+          },
+          "timestamp": "2026-12-02T02:29:53"
+        },
+        {
+          "paso": 8,
+          "tipo": "accion",
+          "nodo": "agent",
+          "contenido": {
+            "herramienta": "detalle_pedido",
+            "args": {
+              "pedido_id": "P-5006"
+            },
+            "id": "toolu_01WJVbMSkLhnSxE5GHRWPTEZ"
+          },
+          "timestamp": "2026-12-02T02:29:54"
+        },
+        {
+          "paso": 9,
+          "tipo": "observacion",
+          "nodo": "tools",
+          "contenido": {
+            "herramienta": "detalle_pedido",
+            "resultado": {
+              "pedido_id": "P-5006",
+              "cliente_id": 103,
+              "fecha": "2026-10-28",
+              "estado": "entregado",
+              "items": [
+                {
+                  "producto": "Notebook 14\"",
+                  "cantidad": 1,
+                  "precio_unitario": 650000
+                },
+                {
+                  "producto": "Funda para notebook",
+                  "cantidad": 1,
+                  "precio_unitario": 18000
+                }
+              ],
+              "total": 668000
+            },
+            "status": "success"
+          },
+          "timestamp": "2026-12-02T02:29:54"
+        },
+        {
+          "paso": 10,
+          "tipo": "respuesta",
+          "nodo": "agent",
+          "contenido": "Carla Fernández (Mendoza) tiene dos pedidos. Su pedido más caro es el **P-5006** del 28/10/2026 (entregado), y compró:\n\n- 1 × Notebook 14\" a $650.000\n- 1 × Funda para notebook a $18.000\n\n**Total pagado: $668.000.**",
+          "timestamp": "2026-12-02T02:29:56"
+        }
+      ],
+      "respuesta": "Carla Fernández (Mendoza) tiene dos pedidos. Su pedido más caro es el **P-5006** del 28/10/2026 (entregado), y compró:\n\n- 1 × Notebook 14\" a $650.000\n- 1 × Funda para notebook a $18.000\n\n**Total pagado: $668.000.**",
+      "llamadas_a_herramientas": 4,
+      "nota": ""
+    },
+    {
+      "thread_id": "demo-aclaracion-bruno",
+      "pregunta": "¿Cuánto gastó Bruno en total en la tienda?",
+      "eventos": [
+        {
+          "paso": 1,
+          "tipo": "usuario",
+          "nodo": "user",
+          "contenido": "¿Cuánto gastó Bruno en total en la tienda?",
+          "timestamp": "2026-12-02T02:29:56"
+        },
+        {
+          "paso": 2,
+          "tipo": "accion",
+          "nodo": "agent",
+          "contenido": {
+            "herramienta": "buscar_cliente",
+            "args": {
+              "nombre": "Bruno"
+            },
+            "id": "toolu_01CpYPifgtfbd48U2s3srECX"
+          },
+          "timestamp": "2026-12-02T02:29:57"
+        },
+        {
+          "paso": 3,
+          "tipo": "observacion",
+          "nodo": "tools",
+          "contenido": {
+            "herramienta": "buscar_cliente",
+            "resultado": {
+              "coincidencias": [
+                {
+                  "cliente_id": 102,
+                  "nombre": "Bruno Díaz",
+                  "email": "bruno.d@example.com",
+                  "ciudad": "Rosario"
+                },
+                {
+                  "cliente_id": 104,
+                  "nombre": "Bruno Martínez",
+                  "email": "bmartinez@example.com",
+                  "ciudad": "La Plata"
+                }
+              ]
+            },
+            "status": "success"
+          },
+          "timestamp": "2026-12-02T02:29:57"
+        },
+        {
+          "paso": 4,
+          "tipo": "respuesta",
+          "nodo": "agent",
+          "contenido": "Encontré dos clientes con el nombre Bruno:\n\n1. **Bruno Díaz** (Rosario, bruno.d@example.com)\n2. **Bruno Martínez** (La Plata, bmartinez@example.com)\n\n¿Cuál de los dos te interesa?",
+          "timestamp": "2026-12-02T02:29:58"
+        }
+      ],
+      "respuesta": "Encontré dos clientes con el nombre Bruno:\n\n1. **Bruno Díaz** (Rosario, bruno.d@example.com)\n2. **Bruno Martínez** (La Plata, bmartinez@example.com)\n\n¿Cuál de los dos te interesa?",
+      "llamadas_a_herramientas": 1,
+      "nota": ""
+    },
+    {
+      "thread_id": "demo-aclaracion-bruno",
+      "pregunta": "El de Rosario.",
+      "eventos": [
+        {
+          "paso": 1,
+          "tipo": "usuario",
+          "nodo": "user",
+          "contenido": "El de Rosario.",
+          "timestamp": "2026-12-02T02:29:58"
+        },
+        {
+          "paso": 2,
+          "tipo": "accion",
+          "nodo": "agent",
+          "contenido": {
+            "herramienta": "buscar_pedidos",
+            "args": {
+              "cliente_id": 102
+            },
+            "id": "toolu_01RHrPGaFms9da6JjJCmHu2P"
+          },
+          "timestamp": "2026-12-02T02:29:59"
+        },
+        {
+          "paso": 3,
+          "tipo": "observacion",
+          "nodo": "tools",
+          "contenido": {
+            "herramienta": "buscar_pedidos",
+            "resultado": {
+              "cliente_id": 102,
+              "pedidos": 3,
+              "total": 14500,
+              "lista": [
+                {
+                  "pedido_id": "P-5001",
+                  "fecha": "2026-09-03",
+                  "estado": "entregado",
+                  "total": 4500
+                },
+                {
+                  "pedido_id": "P-5002",
+                  "fecha": "2026-10-15",
+                  "estado": "entregado",
+                  "total": 3000
+                },
+                {
+                  "pedido_id": "P-5003",
+                  "fecha": "2026-11-20",
+                  "estado": "en camino",
+                  "total": 7000
+                }
+              ]
+            },
+            "status": "success"
+          },
+          "timestamp": "2026-12-02T02:29:59"
+        },
+        {
+          "paso": 4,
+          "tipo": "respuesta",
+          "nodo": "agent",
+          "contenido": "Bruno Díaz (Rosario) gastó en total **$14.500** en la tienda, repartidos en 3 pedidos:\n\n- P-5001 (2026-09-03): $4.500, entregado\n- P-5002 (2026-10-15): $3.000, entregado\n- P-5003 (2026-11-20): $7.000, en camino",
+          "timestamp": "2026-12-02T02:30:00"
+        }
+      ],
+      "respuesta": "Bruno Díaz (Rosario) gastó en total **$14.500** en la tienda, repartidos en 3 pedidos:\n\n- P-5001 (2026-09-03): $4.500, entregado\n- P-5002 (2026-10-15): $3.000, entregado\n- P-5003 (2026-11-20): $7.000, en camino",
+      "llamadas_a_herramientas": 1,
+      "nota": ""
+    },
+    {
+      "thread_id": "demo-cliente-102",
+      "pregunta": "¿y el último?",
+      "eventos": [
+        {
+          "paso": 1,
+          "tipo": "usuario",
+          "nodo": "user",
+          "contenido": "¿y el último?",
+          "timestamp": "2026-12-02T02:30:00"
+        },
+        {
+          "paso": 2,
+          "tipo": "respuesta",
+          "nodo": "agent",
+          "contenido": "El último pedido del cliente 102 es el **P-5003**, del 20/11/2026, por $7.000. Está en camino.",
+          "timestamp": "2026-12-02T02:30:01"
+        }
+      ],
+      "respuesta": "El último pedido del cliente 102 es el **P-5003**, del 20/11/2026, por $7.000. Está en camino.",
+      "llamadas_a_herramientas": 0,
+      "nota": "Grafo y checkpointer recreados desde cero: el contexto ('cliente 102') se recuperó de SQLite gracias al thread_id."
+    }
+  ]
+}

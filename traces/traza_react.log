@@ -1,0 +1,58 @@
+# Traza ReAct · generada 2026-12-02T02:30:01
+# modelo: claude-haiku-5-5
+# recursion_limit: 12
+# checkpointer: AsyncSqliteSaver (checkpoints.sqlite)
+
+[thread_id=demo-cliente-102] Usuario: "¿Cuántos pedidos tuvo el cliente 102 y cuál fue el total?"
+  → El agente decide usar la herramienta: buscar_pedidos(cliente_id=102)
+  → La herramienta devuelve: {"cliente_id": 102, "pedidos": 3, "total": 14500, "lista": [{"pedido_id": "P-5001", "fecha": "2026-09-03", "estado": "entregado", "total": 4500}, {"pedido_id": "P-5002", "fecha": "2026-10-15", "estado": "entregado", "total": 3000}, {"pedido_id": "P-5003", "fecha": "2026-11-20", "estado": "en camino", "total": 7000}]}
+  → El agente razona: no necesita más herramientas → responde.
+  Respuesta: "El cliente 102 tuvo 3 pedidos, por un total de $14.500."
+  (llamadas a herramientas en este turno: 1)
+
+[thread_id=demo-multipaso-carla] Usuario: "¿Qué productos compró Carla Fernández en su pedido más caro y cuánto pagó?"
+  → El agente decide usar la herramienta: buscar_cliente(nombre='Carla Fernández')
+  → La herramienta devuelve: {"coincidencias": [{"cliente_id": 103, "nombre": "Carla Fernández", "email": "carla@example.com", "ciudad": "Mendoza"}]}
+  → El agente decide usar la herramienta: buscar_pedidos(cliente_id=103)
+  → La herramienta devuelve ERROR: "ERROR de la herramienta: Error transitorio: timeout al consultar la base de pedidos. Reintentá la consulta."
+  → El agente decide usar la herramienta: buscar_pedidos(cliente_id=103)
+  → La herramienta devuelve: {"cliente_id": 103, "pedidos": 2, "total": 690000, "lista": [{"pedido_id": "P-5005", "fecha": "2026-08-11", "estado": "entregado", "total": 22000}, {"pedido_id": "P-5006", "fecha": "2026-10-28", "estado": "entregado", "total": 668000}]}
+  → El agente decide usar la herramienta: detalle_pedido(pedido_id='P-5006')
+  → La herramienta devuelve: {"pedido_id": "P-5006", "cliente_id": 103, "fecha": "2026-10-28", "estado": "entregado", "items": [{"producto": "Notebook 14\"", "cantidad": 1, "precio_unitario": 650000}, {"producto": "Funda para notebook", "cantidad": 1, "precio_unitario": 18000}], "total": 668000}
+  → El agente razona: no necesita más herramientas → responde.
+  Respuesta: "Carla Fernández (Mendoza) tiene dos pedidos. Su pedido más caro es el **P-5006** del 28/10/2026 (entregado), y compró:
+
+- 1 × Notebook 14" a $650.000
+- 1 × Funda para notebook a $18.000
+
+**Total pagado: $668.000.**"
+  (llamadas a herramientas en este turno: 4)
+
+[thread_id=demo-aclaracion-bruno] Usuario: "¿Cuánto gastó Bruno en total en la tienda?"
+  → El agente decide usar la herramienta: buscar_cliente(nombre='Bruno')
+  → La herramienta devuelve: {"coincidencias": [{"cliente_id": 102, "nombre": "Bruno Díaz", "email": "bruno.d@example.com", "ciudad": "Rosario"}, {"cliente_id": 104, "nombre": "Bruno Martínez", "email": "bmartinez@example.com", "ciudad": "La Plata"}]}
+  → El agente razona: no necesita más herramientas → responde.
+  Respuesta: "Encontré dos clientes con el nombre Bruno:
+
+1. **Bruno Díaz** (Rosario, bruno.d@example.com)
+2. **Bruno Martínez** (La Plata, bmartinez@example.com)
+
+¿Cuál de los dos te interesa?"
+  (llamadas a herramientas en este turno: 1)
+
+[thread_id=demo-aclaracion-bruno] Usuario: "El de Rosario."
+  → El agente decide usar la herramienta: buscar_pedidos(cliente_id=102)
+  → La herramienta devuelve: {"cliente_id": 102, "pedidos": 3, "total": 14500, "lista": [{"pedido_id": "P-5001", "fecha": "2026-09-03", "estado": "entregado", "total": 4500}, {"pedido_id": "P-5002", "fecha": "2026-10-15", "estado": "entregado", "total": 3000}, {"pedido_id": "P-5003", "fecha": "2026-11-20", "estado": "en camino", "total": 7000}]}
+  → El agente razona: no necesita más herramientas → responde.
+  Respuesta: "Bruno Díaz (Rosario) gastó en total **$14.500** en la tienda, repartidos en 3 pedidos:
+
+- P-5001 (2026-09-03): $4.500, entregado
+- P-5002 (2026-10-15): $3.000, entregado
+- P-5003 (2026-11-20): $7.000, en camino"
+  (llamadas a herramientas en este turno: 1)
+
+[thread_id=demo-cliente-102] Usuario: "¿y el último?"
+  → El agente razona: no necesita más herramientas → responde.
+  Respuesta: "El último pedido del cliente 102 es el **P-5003**, del 20/11/2026, por $7.000. Está en camino."
+  (llamadas a herramientas en este turno: 0)
+  [nota] Grafo y checkpointer recreados desde cero: el contexto ('cliente 102') se recuperó de SQLite gracias al thread_id.

@@ -1,0 +1,16 @@
+# Secretos
+.env
+
+# Entorno / caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Base de checkpoints local (se regenera al correr el agente)
+data/*.sqlite
+data/*.sqlite-*
+
+# Material del curso (no es parte del entregable)
+program-summary*.pdf
